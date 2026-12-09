@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 dual_audio_settings.json
+build/
+*.spec
+*.exe

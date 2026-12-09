@@ -25,7 +25,11 @@ speakers…
    ```powershell
    python -m pip install -r requirements.txt
    ```
-3. Double-click **`Start Dual Audio.bat`** (or `dual_audio.pyw`)
+3. Double-click **`build.bat`**. It builds **`Dual Screen Audio.exe`**, a standalone
+   app with its own taskbar icon. Run that, or make a desktop shortcut to it.
+
+   (Or skip building and run **`Start Dual Audio.bat`**. That works too, but the
+   taskbar shows the Python icon.)
 
 ## Usage
 

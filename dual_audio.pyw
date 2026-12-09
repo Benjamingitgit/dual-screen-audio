@@ -14,6 +14,7 @@ own device.
 import ctypes
 import json
 import os
+import sys
 import threading
 import time
 import tkinter as tk
@@ -23,9 +24,13 @@ import numpy as np
 import pyaudiowpatch as pa
 from pycaw.pycaw import AudioUtilities
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+if getattr(sys, "frozen", False):                 # built .exe (PyInstaller)
+    HERE = os.path.dirname(sys.executable)
+    ICON = os.path.join(getattr(sys, "_MEIPASS", HERE), "icon.ico")
+else:
+    HERE = os.path.dirname(os.path.abspath(__file__))
+    ICON = os.path.join(HERE, "icon.ico")
 SETTINGS = os.path.join(HERE, "dual_audio_settings.json")
-ICON = os.path.join(HERE, "icon.ico")
 
 BLOCK = 480                # frames per callback (10 ms @ 48 kHz)
 PRIME_FRAMES = 1440        # buffer this much before (re)starting playback (~30 ms)
@@ -338,7 +343,7 @@ class App:
         root.resizable(False, False)
         if os.path.exists(ICON):
             try:
-                root.iconbitmap(ICON)
+                root.iconbitmap(default=ICON)
             except Exception:
                 pass
 
@@ -641,6 +646,12 @@ class App:
 if __name__ == "__main__":
     try:
         ctypes.windll.shcore.SetProcessDpiAwareness(1)
+    except Exception:
+        pass
+    try:
+        # Own taskbar identity, so Windows shows our icon instead of Python's
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(
+            "DualScreenAudio.App")
     except Exception:
         pass
     root = tk.Tk()
