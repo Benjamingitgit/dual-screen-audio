@@ -1,0 +1,4 @@
+PyAudioWPatch
+numpy
+pycaw
+comtypes
